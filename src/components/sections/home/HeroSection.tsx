@@ -79,7 +79,7 @@ export function HeroSection({ profileImage, loadingImage, urlFor }: HeroSectionP
       </div>
 
       <p className="mt-6 text-sm text-neutral-500 dark:text-neutral-400">
-        <span className="font-semibold text-neutral-700 dark:text-neutral-300">Work with: </span>
+        <span className="font-semibold text-neutral-700 dark:text-neutral-300">Worked with: </span>
         {workedWith.join(" · ")}
       </p>
     </section>
