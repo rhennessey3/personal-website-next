@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { contact } from '@/content/profile';
 // import { submitContactForm } from '@/lib/api'; // Temporarily commented out
 
 interface ContactFormProps {
@@ -23,9 +24,10 @@ export function ContactForm({ className = '' }: ContactFormProps) {
     setSuccess(false);
 
     try {
-      // await submitContactForm({ name, email, message }); // Temporarily commented out
-      // Simulate success for now, or add placeholder logic
-      console.log("Form submitted (placeholder):", { name, email, message });
+      // There is no form backend yet, so open the visitor's email app with the message filled in.
+      const subject = `Message from ${name} via rickhennessey.com`;
+      const body = `${message}\n\n${name}\n${email}`;
+      window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       setSuccess(true);
       setName('');
       setEmail('');
@@ -41,8 +43,8 @@ export function ContactForm({ className = '' }: ContactFormProps) {
     <div className={className}>
       {success ? (
         <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded mb-4">
-          <p className="font-medium">Message sent successfully!</p>
-          <p>Thank you for your message. I&apos;ll get back to you as soon as possible.</p>
+          <p className="font-medium">Your email app should now be open with your message.</p>
+          <p>Press send there to reach me. If nothing opened, email me at <a className="underline" href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
           <Button 
             className="mt-4" 
             variant="outline" 
@@ -100,7 +102,7 @@ export function ContactForm({ className = '' }: ContactFormProps) {
             />
           </div>
           <Button type="submit" className="w-full md:w-auto" disabled={loading}>
-            {loading ? 'Sending...' : 'Send Message'}
+            {loading ? 'Opening email...' : 'Send Message'}
           </Button>
         </form>
       )}

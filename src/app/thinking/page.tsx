@@ -28,6 +28,19 @@ interface CombinedPost {
   slug: string;
 }
 type PostType = 'all' | 'case-study' | 'blog-post';
+
+// Case studies whose pages live in the codebase rather than in Sanity.
+const STATIC_CASE_STUDIES: CombinedPost[] = [
+  {
+    id: 'static-paragon-heavy',
+    type: 'case-study',
+    title: 'Paragon Heavy: 8 hours to 5 minutes',
+    summary: 'Founding a 0-to-1 operating platform for heavy-haul freight, with an AI-assisted compliance engine covering all 50 states.',
+    tags: ['0 to 1', 'Logistics', 'AI'],
+    date: '2026-02-01',
+    slug: 'paragon-heavy',
+  },
+];
 const CASE_STUDIES_QUERY = `*[_type == "caseStudy" && defined(slug.current)]{ _id, _type, title, summary, slug, publishedDate, _createdAt, "tags": tags[]->name }`;
 const BLOG_POSTS_QUERY = `*[_type == "blogPost" && defined(slug.current)]{ _id, _type, title, summary, slug, publishedDate, _createdAt, "tags": tags[]->name }`;
 
@@ -99,6 +112,13 @@ function ThinkingPageContent() {
         // Sort by date (newest first)
         posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
+        // The virtual kitchen prototype is the least relevant piece; list it last.
+        const isDemoted = (p: CombinedPost) => p.slug.includes('kitchen');
+        posts.sort((a, b) => Number(isDemoted(a)) - Number(isDemoted(b)));
+
+        // Case studies built in code (not in Sanity) go first.
+        posts.unshift(...STATIC_CASE_STUDIES);
+
         setCombinedPosts(posts);
 
       } catch (err) {
@@ -165,7 +185,7 @@ function ThinkingPageContent() {
         <div className="max-w-3xl mx-auto text-center mb-12">
           <h1 className="text-4xl font-bold tracking-tight mb-4">Thinking & Work</h1>
           <p className="text-xl text-neutral-600 dark:text-neutral-300">
-            A collection of case studies and articles reflecting my experience in product management and UX strategy.
+            Case studies and writing on building B2B products for logistics, fleet and operations, from 0 to 1.
           </p>
         </div>
 

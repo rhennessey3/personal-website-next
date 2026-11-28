@@ -27,11 +27,6 @@ export function MobileNavContent() {
           {siteConfig.sidebarNav.map((item, idx) => (
             <SidebarLink key={idx} link={item} />
           ))}
-          {/* Include "Read Resume" link on mobile */}
-          <SidebarLink
-            link={{ label: "Read Resume", href: siteConfig.resumeUrl, icon: <></> }}
-            // No responsive class needed here as this component is mobile-only
-          />
         </div>
       </div>
 
@@ -42,8 +37,8 @@ export function MobileNavContent() {
             <Link
               key={idx}
               href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={item.href.startsWith("http") ? "_blank" : undefined}
+              rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
               className="text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-colors"
               aria-label={item.label}
             >

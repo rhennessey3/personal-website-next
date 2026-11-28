@@ -38,8 +38,8 @@ export function DesktopNavContent() {
             <Link
               key={idx}
               href={item.href}
-              target={item.href === "#" ? "_self" : "_blank"}
-              rel="noopener noreferrer"
+              target={item.href.startsWith("http") ? "_blank" : undefined}
+              rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
               className="hover:opacity-80 transition-opacity flex items-center justify-center"
               aria-label={item.label}
             >

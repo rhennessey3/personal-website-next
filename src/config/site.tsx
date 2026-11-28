@@ -4,11 +4,13 @@ import {
   IconNotebook,
   IconUser,
   IconBriefcase, // Added IconBriefcase for "My Work" link
+  IconFileText,
   // IconBrandLinkedin removed
   // IconBrandInstagram removed
   // IconBrandSpotify removed
 } from "@tabler/icons-react";
 import { ReactElement } from "react"; // Import ReactElement for icon type
+import { contact } from "@/content/profile";
 
 export interface NavItem {
   href: string;
@@ -24,7 +26,7 @@ export interface SocialLink {
 
 export const siteConfig = {
   name: "Rick Hennessey", // Updated name
-  title: "Product Management", // Updated title
+  title: "Product Manager, Logistics, Fleet and AI B2B Platforms",
   logo: "/rh.svg", // Path to logo
   resumeUrl: "/resume", // Updated resume link to internal page
   sidebarNav: [
@@ -32,16 +34,18 @@ export const siteConfig = {
     { href: "/thinking?filter=case-studies", label: "My Work", icon: <IconBriefcase className="h-4 w-4" /> }, // Added filter parameter
     { href: "/thinking?filter=blog-post", label: "Thinking", icon: <IconNotebook className="h-4 w-4" /> }, // Added filter parameter
     { href: "/about", label: "About", icon: <IconUser className="h-4 w-4" /> }, // Keep nav icons small
+    { href: "/resume", label: "Resume", icon: <IconFileText className="h-4 w-4" /> },
   ] as NavItem[], // Assert type for stricter checking
   socialLinks: [
     // Updated LinkedIn href
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/richardhennessey3", icon: <img src="/linkedin.svg" alt="LinkedIn" className="h-5 w-5" /> },
+    { label: "LinkedIn", href: contact.linkedin, icon: <img src="/linkedin.svg" alt="LinkedIn" className="h-5 w-5" /> },
+    { label: "GitHub", href: contact.github, icon: <img src="/github.svg" alt="GitHub" className="h-5 w-5" /> },
     // Updated Instagram href
     { label: "Instagram", href: "https://www.instagram.com/rhennessey3/", icon: <img src="/instagram.svg" alt="Instagram" className="h-5 w-5" /> },
     // Updated Spotify href
     { label: "Spotify", href: "https://open.spotify.com/user/rhennessey?si=732fa48c9b2c4233", icon: <img src="/spotify.svg" alt="Spotify" className="h-5 w-5" /> },
     // Updated Email icon size
-    { label: "Email", href: "#", icon: <img src="/email.svg" alt="Email" className="h-5 w-5" /> },
+    { label: "Email", href: `mailto:${contact.email}`, icon: <img src="/email.svg" alt="Email" className="h-5 w-5" /> },
   ] as SocialLink[], // Assert type for stricter checking
 };
 

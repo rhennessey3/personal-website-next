@@ -3,6 +3,7 @@ import { PortableText, PortableTextReactComponents, PortableTextComponentProps }
 import imageUrlBuilder from '@sanity/image-url';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
 import {
   Carousel,
   CarouselContent,
@@ -113,6 +114,21 @@ function urlFor(source: any) {
 interface CaseStudyPageProps {
   params: {
     slug: string;
+  };
+}
+
+// Per-page title and description for search and link previews
+export async function generateMetadata({ params }: CaseStudyPageProps): Promise<Metadata> {
+  const meta = await client.fetch<{ title?: string; subtitle?: string; summary?: string } | null>(
+    `*[_type == "caseStudy" && slug.current == $slug][0]{ title, subtitle, summary }`,
+    { slug: params.slug }
+  );
+  if (!meta?.title) return { title: "Case study" };
+  const description = meta.summary || meta.subtitle || `Case study by product manager Rick Hennessey: ${meta.title}.`;
+  return {
+    title: `${meta.title} case study`,
+    description,
+    openGraph: { title: `${meta.title} | Rick Hennessey`, description },
   };
 }
 

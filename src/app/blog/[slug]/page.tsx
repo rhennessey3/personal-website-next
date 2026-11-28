@@ -3,6 +3,7 @@ import { PortableText, PortableTextReactComponents } from "@portabletext/react";
 import imageUrlBuilder from '@sanity/image-url';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
 import { ContactForm } from '@/components/contact-form'; // Import the contact form
 
 // Define the expected structure of a Blog Post from Sanity
@@ -43,6 +44,21 @@ function urlFor(source: any) {
 interface BlogPostPageProps {
   params: {
     slug: string;
+  };
+}
+
+// Per-page title and description for search and link previews
+export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
+  const meta = await client.fetch<{ title?: string; summary?: string } | null>(
+    `*[_type == "blogPost" && slug.current == $slug][0]{ title, summary }`,
+    { slug: params.slug }
+  );
+  if (!meta?.title) return { title: "Article" };
+  const description = meta.summary || `An article by product manager Rick Hennessey: ${meta.title}.`;
+  return {
+    title: meta.title,
+    description,
+    openGraph: { title: `${meta.title} | Rick Hennessey`, description, type: "article" },
   };
 }
 

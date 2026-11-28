@@ -10,8 +10,20 @@ const geistSans = GeistSans;
 const geistMono = GeistMono;
 
 export const metadata: Metadata = {
-  title: "Richard Hennessey | Product Management & UX Strategy",
-  description: "Rick Hennessey, 10+ years of experience in product management and UX Strategy",
+  metadataBase: new URL("https://www.rickhennessey.com"),
+  title: {
+    default: "Rick Hennessey | Product Manager for Logistics, Fleet and AI B2B Platforms",
+    template: "%s | Rick Hennessey",
+  },
+  description:
+    "Rick Hennessey is a product manager who builds logistics, fleet and AI-powered B2B SaaS from 0 to 1. Founder of Paragon Heavy and Product Manager on Penske's Fleet Insight Mobile.",
+  openGraph: {
+    type: "website",
+    siteName: "Rick Hennessey",
+    title: "Rick Hennessey | Product Manager for Logistics, Fleet and AI B2B Platforms",
+    description:
+      "Product manager for logistics, fleet and AI-powered B2B platforms. Case studies, experience and resume.",
+  },
 };
 
 export default function RootLayout({
