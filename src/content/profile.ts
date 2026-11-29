@@ -162,7 +162,7 @@ export const toolkit = [
 ];
 
 export const education = [
-  { school: "Stanford Graduate School of Business", detail: "" },
+  { school: "Stanford Graduate School of Business", detail: "Innovation and Entrepreneurship" },
   { school: "Thinkful", detail: "Full-Stack Engineering Program" },
 ];
 
