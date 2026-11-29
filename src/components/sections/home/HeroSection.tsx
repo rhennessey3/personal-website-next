@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { AnimatedText, Spotlight, FloatingElement } from "@/components/ui/aceternity";
 import type { ImageUrlBuilder } from '@sanity/image-url/lib/types/builder';
 import type { SanityImageSource } from '@sanity/image-url/lib/types/types';
-import { hero, proofPoints, workedWith } from "@/content/profile";
+import { hero, proofPoints, resumeRequestHref, workedWith } from "@/content/profile";
 
 interface HeroSectionProps {
   profileImage: SanityImageSource | null;
@@ -36,7 +36,7 @@ export function HeroSection({ profileImage, loadingImage, urlFor }: HeroSectionP
             </Spotlight>
             <Spotlight className="rounded-lg">
               <Button variant="outline" asChild size="lg">
-                <Link href="/resume">Resume</Link>
+                <a href={resumeRequestHref}>Request my resume</a>
               </Button>
             </Spotlight>
             <Spotlight className="rounded-lg">

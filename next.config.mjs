@@ -38,6 +38,10 @@ const nextConfig = {
 
     return config;
   },
+  // The resume is sent on request, so /resume points to About for now.
+  async redirects() {
+    return [{ source: '/resume', destination: '/about', permanent: false }];
+  },
   /* other config options if any */
 };
 

@@ -7,6 +7,9 @@ export const contact = {
   github: "https://github.com/rhennessey3",
 };
 
+// Resume is tailored per company, so the site asks people to request it.
+export const resumeRequestHref = `mailto:${contact.email}?subject=${encodeURIComponent("Resume request")}`;
+
 export const hero = {
   headline: "Product leader for logistics, fleet and AI-powered B2B platforms.",
   tagline: "I take messy operational workflows from 0 to 1.",

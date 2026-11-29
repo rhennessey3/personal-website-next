@@ -4,7 +4,7 @@ import imageUrlBuilder from '@sanity/image-url';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { aiInWork, contact, education, experience, toolkit } from '@/content/profile';
+import { aiInWork, contact, education, experience, resumeRequestHref, toolkit } from '@/content/profile';
 
 export const metadata: Metadata = {
   title: "About",
@@ -102,8 +102,8 @@ export default async function AboutPage() {
         <p className="text-lg text-neutral-600 dark:text-neutral-300">
           I do my best work on messy, real-world workflows, where the job is to understand the operation
           first, cut out steps, and ship something people trust.{" "}
-          <Link href="/resume" className="font-semibold underline underline-offset-4">See my resume</Link>
-          {" "}or{" "}
+          <a href={resumeRequestHref} className="font-semibold underline underline-offset-4">Request my resume</a>
+          {" "}and I&apos;ll send one tailored to your role, or{" "}
           <a href={`mailto:${contact.email}`} className="font-semibold underline underline-offset-4">email me</a>.
         </p>
       </header>

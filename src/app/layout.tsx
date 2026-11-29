@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     siteName: "Rick Hennessey",
     title: "Rick Hennessey | Product Manager for Logistics, Fleet and AI B2B Platforms",
     description:
-      "Product manager for logistics, fleet and AI-powered B2B platforms. Case studies, experience and resume.",
+      "Product manager for logistics, fleet and AI-powered B2B platforms. Case studies and experience.",
   },
 };
 

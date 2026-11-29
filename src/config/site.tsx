@@ -10,7 +10,7 @@ import {
   // IconBrandSpotify removed
 } from "@tabler/icons-react";
 import { ReactElement } from "react"; // Import ReactElement for icon type
-import { contact } from "@/content/profile";
+import { contact, resumeRequestHref } from "@/content/profile";
 
 export interface NavItem {
   href: string;
@@ -28,13 +28,13 @@ export const siteConfig = {
   name: "Rick Hennessey", // Updated name
   title: "Product Manager, Logistics, Fleet and AI B2B Platforms",
   logo: "/rh.svg", // Path to logo
-  resumeUrl: "/resume", // Updated resume link to internal page
+  resumeUrl: resumeRequestHref, // Resume is sent on request
   sidebarNav: [
     // { href: "/", label: "Home", icon: <IconHome className="h-4 w-4" /> }, // Removed Home link
     { href: "/thinking?filter=case-studies", label: "My Work", icon: <IconBriefcase className="h-4 w-4" /> }, // Added filter parameter
     { href: "/thinking?filter=blog-post", label: "Thinking", icon: <IconNotebook className="h-4 w-4" /> }, // Added filter parameter
     { href: "/about", label: "About", icon: <IconUser className="h-4 w-4" /> }, // Keep nav icons small
-    { href: "/resume", label: "Resume", icon: <IconFileText className="h-4 w-4" /> },
+    { href: resumeRequestHref, label: "Request resume", icon: <IconFileText className="h-4 w-4" /> },
   ] as NavItem[], // Assert type for stricter checking
   socialLinks: [
     // Updated LinkedIn href
